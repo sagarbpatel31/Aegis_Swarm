@@ -1,0 +1,610 @@
+{
+  "mission_id": "mission-20260616001340906650",
+  "scenario_name": "discount_logic_regression",
+  "timeline_events": [
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "phase": "sabotage",
+      "agent": "SaboteurAgent",
+      "detail": "Injecting discount_logic_regression."
+    },
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "phase": "telemetry",
+      "agent": "TelemetryMonitorAgent",
+      "detail": "Running diagnostics for discount_logic_regression."
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "phase": "patch",
+      "agent": "PatchEngineerAgent",
+      "detail": "Applying patch attempt via patch."
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "phase": "risk_gate",
+      "agent": "RiskGateAgent",
+      "detail": "Reviewing patch safety and rollback readiness."
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "phase": "approval gate",
+      "agent": "ApprovalGateAgent",
+      "detail": "Collecting deterministic operator approval."
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "phase": "audit",
+      "agent": "RegressionAuditorAgent",
+      "detail": "Running final regression audit."
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "phase": "final report",
+      "agent": "IncidentScribeAgent",
+      "detail": "Publishing mission summary and closing room."
+    }
+  ],
+  "transcript": [
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "agent": "SaboteurAgent",
+      "message": "@TelemetryMonitorAgent injected discount_logic_regression: Lower the loyalty discount rate from 10 percent to 2 percent during total calculation.",
+      "mentions": [
+        "TelemetryMonitorAgent"
+      ],
+      "room_id": "local-room-20260616001340906910",
+      "payload": {
+        "scenario": "discount_logic_regression",
+        "phase": "sabotage"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "agent": "TelemetryMonitorAgent",
+      "message": "@PatchEngineerAgent telemetry run complete for discount_logic_regression: failures detected. Telemetry found a pricing regression: loyalty discount calculations returned a higher payable total than expected. Diagnostic report written to diagnostic_report.json.",
+      "mentions": [
+        "PatchEngineerAgent"
+      ],
+      "room_id": "local-room-20260616001340906910",
+      "payload": {
+        "scenario": "discount_logic_regression",
+        "phase": "telemetry"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "agent": "PatchEngineerAgent",
+      "message": "@RiskGateAgent iteration 1 applied strategy 'Restore the approved loyalty discount multiplier for eligible orders.' for discount_logic_regression.",
+      "mentions": [
+        "RiskGateAgent"
+      ],
+      "room_id": "local-room-20260616001340906910",
+      "payload": {
+        "scenario": "discount_logic_regression",
+        "phase": "patch",
+        "task_id": "patch",
+        "iteration_number": 1
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "agent": "RiskGateAgent",
+      "message": "@RegressionAuditorAgent risk gate approved. Patch is safe to promote to final audit.",
+      "mentions": [
+        "RegressionAuditorAgent"
+      ],
+      "room_id": "local-room-20260616001340906910",
+      "payload": {
+        "scenario": "discount_logic_regression",
+        "phase": "risk_gate"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "agent": "ApprovalGateAgent",
+      "message": "@RegressionAuditorAgent approval gate auto-approved safe patch for regression audit.",
+      "mentions": [
+        "RegressionAuditorAgent"
+      ],
+      "room_id": "local-room-20260616001340906910",
+      "payload": {
+        "scenario": "discount_logic_regression",
+        "phase": "approval_gate",
+        "approval_mode": "auto-approve-safe",
+        "policy_outcome": "auto_approve",
+        "resolved_approval_mode": "auto-approve-safe"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "agent": "RegressionAuditorAgent",
+      "message": "@IncidentScribeAgent regression audit approved for discount_logic_regression; pytest exit code 0.",
+      "mentions": [
+        "IncidentScribeAgent"
+      ],
+      "room_id": "local-room-20260616001340906910",
+      "payload": {
+        "scenario": "discount_logic_regression",
+        "phase": "audit"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "agent": "IncidentScribeAgent",
+      "message": "Compiled mission audit report with transcript, file changes, and final decision.",
+      "mentions": [],
+      "room_id": "local-room-20260616001340906910",
+      "payload": {
+        "scenario": "discount_logic_regression",
+        "phase": "final_report",
+        "mission_id": "mission-20260616001340906650"
+      }
+    }
+  ],
+  "band_events": [
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "event_type": "room_created",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": null,
+      "agent_name": null,
+      "mentions": [],
+      "status": null,
+      "owner": null,
+      "metadata": {
+        "mission_name": "aegis-swarm-discount_logic_regression-mission-20260616001340906650",
+        "mode": "Local Band Simulation Mode"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "sabotage",
+      "agent_name": null,
+      "mentions": [],
+      "status": "running",
+      "owner": "SaboteurAgent",
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "mission_id": "mission-20260616001340906650"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "event_type": "message_posted",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": null,
+      "agent_name": "SaboteurAgent",
+      "mentions": [
+        "TelemetryMonitorAgent"
+      ],
+      "status": null,
+      "owner": null,
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "phase": "sabotage"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "sabotage",
+      "agent_name": null,
+      "mentions": [],
+      "status": "complete",
+      "owner": "SaboteurAgent",
+      "metadata": {
+        "changed": true,
+        "mission_id": "mission-20260616001340906650"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "telemetry",
+      "agent_name": null,
+      "mentions": [],
+      "status": "running",
+      "owner": "TelemetryMonitorAgent",
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "mission_id": "mission-20260616001340906650"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "message_posted",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": null,
+      "agent_name": "TelemetryMonitorAgent",
+      "mentions": [
+        "PatchEngineerAgent"
+      ],
+      "status": null,
+      "owner": null,
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "phase": "telemetry"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "telemetry",
+      "agent_name": null,
+      "mentions": [],
+      "status": "complete",
+      "owner": "TelemetryMonitorAgent",
+      "metadata": {
+        "failed": true,
+        "mission_id": "mission-20260616001340906650"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "patch",
+      "agent_name": null,
+      "mentions": [],
+      "status": "running",
+      "owner": "PatchEngineerAgent",
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "mission_id": "mission-20260616001340906650"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "message_posted",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": null,
+      "agent_name": "PatchEngineerAgent",
+      "mentions": [
+        "RiskGateAgent"
+      ],
+      "status": null,
+      "owner": null,
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "phase": "patch",
+        "task_id": "patch",
+        "iteration_number": 1
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "patch",
+      "agent_name": null,
+      "mentions": [],
+      "status": "complete",
+      "owner": "PatchEngineerAgent",
+      "metadata": {
+        "changed": true,
+        "mission_id": "mission-20260616001340906650"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "risk_gate",
+      "agent_name": null,
+      "mentions": [],
+      "status": "running",
+      "owner": "RiskGateAgent",
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "mission_id": "mission-20260616001340906650"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "message_posted",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": null,
+      "agent_name": "RiskGateAgent",
+      "mentions": [
+        "RegressionAuditorAgent"
+      ],
+      "status": null,
+      "owner": null,
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "phase": "risk_gate"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "risk_gate",
+      "agent_name": null,
+      "mentions": [],
+      "status": "complete",
+      "owner": "RiskGateAgent",
+      "metadata": {
+        "approved": true,
+        "blocking_reasons": [],
+        "mission_id": "mission-20260616001340906650"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "approval_gate",
+      "agent_name": null,
+      "mentions": [],
+      "status": "running",
+      "owner": "ApprovalGateAgent",
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "mission_id": "mission-20260616001340906650",
+        "approval_mode": "auto-approve-safe",
+        "policy_outcome": "auto_approve",
+        "resolved_approval_mode": "auto-approve-safe"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "message_posted",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": null,
+      "agent_name": "ApprovalGateAgent",
+      "mentions": [
+        "RegressionAuditorAgent"
+      ],
+      "status": null,
+      "owner": null,
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "phase": "approval_gate",
+        "approval_mode": "auto-approve-safe",
+        "policy_outcome": "auto_approve",
+        "resolved_approval_mode": "auto-approve-safe"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "approval_gate",
+      "agent_name": null,
+      "mentions": [],
+      "status": "complete",
+      "owner": "ApprovalGateAgent",
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "mission_id": "mission-20260616001340906650",
+        "approval_mode": "auto-approve-safe",
+        "policy_profile": "scenario-default",
+        "policy_outcome": "auto_approve",
+        "operator_decision": "approved",
+        "approval_state": "approved"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "audit",
+      "agent_name": null,
+      "mentions": [],
+      "status": "running",
+      "owner": "RegressionAuditorAgent",
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "mission_id": "mission-20260616001340906650"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "message_posted",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": null,
+      "agent_name": "RegressionAuditorAgent",
+      "mentions": [
+        "IncidentScribeAgent"
+      ],
+      "status": null,
+      "owner": null,
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "phase": "audit"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "audit",
+      "agent_name": null,
+      "mentions": [],
+      "status": "complete",
+      "owner": "RegressionAuditorAgent",
+      "metadata": {
+        "approved": true,
+        "mission_id": "mission-20260616001340906650"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "scribe",
+      "agent_name": null,
+      "mentions": [],
+      "status": "running",
+      "owner": "IncidentScribeAgent",
+      "metadata": {
+        "report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260616001340906650/audit_report.md",
+        "mission_id": "mission-20260616001340906650"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "message_posted",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": null,
+      "agent_name": "IncidentScribeAgent",
+      "mentions": [],
+      "status": null,
+      "owner": null,
+      "metadata": {
+        "scenario": "discount_logic_regression",
+        "phase": "final_report",
+        "mission_id": "mission-20260616001340906650"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "task_state_updated",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": "scribe",
+      "agent_name": null,
+      "mentions": [],
+      "status": "complete",
+      "owner": "IncidentScribeAgent",
+      "metadata": {
+        "report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260616001340906650/audit_report.md",
+        "mission_id": "mission-20260616001340906650"
+      }
+    },
+    {
+      "timestamp": "2026-06-16 00:13:41 UTC",
+      "event_type": "room_closed",
+      "room_id": "local-room-20260616001340906910",
+      "task_id": null,
+      "agent_name": null,
+      "mentions": [],
+      "status": "APPROVED",
+      "owner": null,
+      "metadata": {
+        "mode": "Local Band Simulation Mode",
+        "mission_id": "mission-20260616001340906650",
+        "final_status": "APPROVED",
+        "final_approval": true,
+        "risk_gate_status": "APPROVED",
+        "approval_mode": "auto-approve-safe",
+        "operator_decision": "approved",
+        "retry_count": 0,
+        "audit_hash": "4a45d4fdd0f6e264beeae825cc0089cfd1fd6d4f272ad8bbaa975ac2dccb9434"
+      }
+    }
+  ],
+  "phases": [
+    {
+      "name": "sabotage",
+      "status": "complete"
+    },
+    {
+      "name": "telemetry",
+      "status": "complete"
+    },
+    {
+      "name": "patch",
+      "status": "complete"
+    },
+    {
+      "name": "risk gate",
+      "status": "complete"
+    },
+    {
+      "name": "approval gate",
+      "status": "complete"
+    },
+    {
+      "name": "audit",
+      "status": "complete"
+    },
+    {
+      "name": "final report",
+      "status": "complete"
+    }
+  ],
+  "metrics": {
+    "started_at": "2026-06-16 00:13:40 UTC",
+    "ended_at": "2026-06-16 00:13:41 UTC",
+    "time_to_detect_seconds": 0.172,
+    "time_to_patch_seconds": 0.071,
+    "time_in_risk_review_seconds": 0.108,
+    "total_mission_duration_seconds": 0.458
+  },
+  "approval": {
+    "approval_mode": "auto-approve-safe",
+    "operator_decision": "approved",
+    "operator_notes": "Patch auto-approved after passing risk review.",
+    "approved_by": "system:auto-approve",
+    "approved_at": "2026-06-16 00:13:41 UTC"
+  },
+  "approval_lifecycle": {
+    "approval_state": "approved",
+    "ready_for_operator_review": false,
+    "review_requested_at": "2026-06-16 00:13:41 UTC",
+    "review_completed_at": "2026-06-16 00:13:41 UTC",
+    "operator_decision": "approved",
+    "operator_notes": "Patch auto-approved after passing risk review.",
+    "approved_by": "system:auto-approve",
+    "approved_at": "2026-06-16 00:13:41 UTC"
+  },
+  "policy": {
+    "policy_profile": "scenario-default",
+    "policy_name": "scenario-default-discount_logic_regression-auto-approve",
+    "policy_outcome": "auto_approve",
+    "resolved_approval_mode": "auto-approve-safe",
+    "policy_reasons": [
+      "Scenario default policy allowed autonomous approval after first-pass recovery."
+    ],
+    "policy_config_version": "1.0",
+    "policy_rule_snapshot": {
+      "profile_rules": {},
+      "scenario_override": {
+        "recommended_policy_profile": "balanced-demo",
+        "auto_approve_on_first_pass": true,
+        "manual_review_on_retry_recovery": true,
+        "policy_notes": "Pricing regressions can auto-approve on first-pass recovery, but retry recoveries should be reviewed before promotion."
+      }
+    }
+  },
+  "band_transport": {
+    "mode_label": "Local Band Simulation Mode",
+    "status": "local-simulation",
+    "dry_run": true,
+    "base_url": "https://band.example.local/api/v1",
+    "workspace_id": "",
+    "request_count": 0,
+    "response_count": 0,
+    "last_error": "",
+    "room_closure_status": "closed"
+  },
+  "queue_status": "blocked",
+  "repair_iterations": [
+    {
+      "iteration_number": 1,
+      "trigger_reason": "Initial telemetry diagnosis.",
+      "diagnostic_summary": "assert 196.0 == 180.0",
+      "patch_strategy_used": "Restore the approved loyalty discount multiplier for eligible orders.",
+      "iteration_result": "approved",
+      "risk_gate_feedback": [],
+      "confidence_label": "high",
+      "patch_attempt_status": "patch-applied",
+      "failing_tests": [
+        "sample_repo/test_payment_service.py::test_calculate_discounted_total_applies_loyalty_discount"
+      ]
+    }
+  ],
+  "repair_summary": {
+    "total_iterations": 1,
+    "successful_iteration": 1,
+    "repair_outcome": "first_pass_recovery",
+    "repair_confidence": "high"
+  }
+}

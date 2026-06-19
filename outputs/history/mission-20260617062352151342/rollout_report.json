@@ -1,0 +1,30 @@
+{
+  "mission_id": "mission-20260617062352151342",
+  "scenario_name": "payment_idempotency_regression",
+  "target_environment": "staging",
+  "rollout_profile": "balanced-rollout",
+  "rollout_status": "canary_ready",
+  "rollout_recommendation": "Mission is ready for deterministic canary rollout simulation.",
+  "rollout_reasons": [
+    "Balanced rollout allows low-risk promotable missions into canary simulation."
+  ],
+  "rollout_stage_plan": [
+    "Simulate 5% canary in staging",
+    "Validate synthetic health checks and regression evidence",
+    "Promote simulated rollout to 100% if no new risks appear"
+  ],
+  "rollback_readiness": "Ready for rollback simulation: Revert the sabotage commit or redeploy the last known-good payment replay guard.",
+  "rollback_plan": "Revert the sabotage commit or redeploy the last known-good payment replay guard.",
+  "changed_files": [
+    "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/sample_repo/payment_service.py"
+  ],
+  "winning_strategy": "Re-enable the idempotency guard before new transactions are created.",
+  "failure_shape": "duplicate-charge-protection:replay-guard-missing",
+  "fallback_used": false,
+  "successful_iteration": 1,
+  "approval_state": "approved",
+  "operator_decision": "approved",
+  "promotion_status": "promote_ready",
+  "release_risk_score": 25,
+  "release_risk_level": "low"
+}

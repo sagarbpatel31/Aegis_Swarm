@@ -1,0 +1,50 @@
+{
+  "command": [
+    "/usr/local/bin/python3",
+    "-m",
+    "pytest",
+    "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/sample_repo/test_payment_service.py",
+    "-q"
+  ],
+  "exit_code": 1,
+  "failed": true,
+  "stdout": "...F...                                                                  [100%]\n=================================== FAILURES ===================================\n___________ test_calculate_discounted_total_applies_loyalty_discount ___________\n\n    def test_calculate_discounted_total_applies_loyalty_discount() -> None:\n        service = PaymentService()\n    \n        total = service.calculate_discounted_total(200.0, is_loyalty_member=True)\n    \n>       assert total == 180.0\nE       assert 196.0 == 180.0\n\nsample_repo/test_payment_service.py:39: AssertionError\n=========================== short test summary info ============================\nFAILED sample_repo/test_payment_service.py::test_calculate_discounted_total_applies_loyalty_discount\n1 failed, 6 passed in 0.01s\n",
+  "stderr": "",
+  "stack_trace": "...F...                                                                  [100%]\n=================================== FAILURES ===================================\n___________ test_calculate_discounted_total_applies_loyalty_discount ___________\n\n    def test_calculate_discounted_total_applies_loyalty_discount() -> None:\n        service = PaymentService()\n    \n        total = service.calculate_discounted_total(200.0, is_loyalty_member=True)\n    \n>       assert total == 180.0\nE       assert 196.0 == 180.0\n\nsample_repo/test_payment_service.py:39: AssertionError\n=========================== short test summary info ============================\nFAILED sample_repo/test_payment_service.py::test_calculate_discounted_total_applies_loyalty_discount\n1 failed, 6 passed in 0.01s",
+  "stack_trace_excerpt": [
+    "...F...                                                                  [100%]",
+    "=================================== FAILURES ===================================",
+    "___________ test_calculate_discounted_total_applies_loyalty_discount ___________",
+    "",
+    "    def test_calculate_discounted_total_applies_loyalty_discount() -> None:",
+    "        service = PaymentService()",
+    "    ",
+    "        total = service.calculate_discounted_total(200.0, is_loyalty_member=True)",
+    "    ",
+    ">       assert total == 180.0",
+    "E       assert 196.0 == 180.0",
+    ""
+  ],
+  "failing_tests": [
+    "sample_repo/test_payment_service.py::test_calculate_discounted_total_applies_loyalty_discount"
+  ],
+  "test_counts": {
+    "passed": 6,
+    "failed": 1,
+    "total": 7
+  },
+  "scenario_name": "discount_logic_regression",
+  "failure_classification": "pricing-integrity",
+  "affected_component": "discount calculator",
+  "recommended_patch_strategy": "Restore the correct loyalty discount multiplier used for eligible orders.",
+  "suspected_fault_category": "discount-formula-drift",
+  "candidate_patch_strategy": "Restore the approved loyalty discount multiplier for eligible orders.",
+  "candidate_strategies": [
+    "Restore the approved loyalty discount multiplier for eligible orders.",
+    "Reapply the loyalty discount branch without changing unrelated pricing rules."
+  ],
+  "confidence_label": "high",
+  "failing_assertion_summary": "assert 196.0 == 180.0",
+  "failure_shape": "discount-formula-drift:pricing-branch-regression",
+  "report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260619000629822754/diagnostic_report.json"
+}

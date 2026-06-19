@@ -1,0 +1,30 @@
+{
+  "mission_id": "mission-20260619003218780966",
+  "scenario_name": "discount_logic_regression",
+  "target_environment": "staging",
+  "rollout_profile": "balanced-rollout",
+  "rollout_status": "canary_ready",
+  "rollout_recommendation": "Mission is ready for deterministic canary rollout simulation.",
+  "rollout_reasons": [
+    "Balanced rollout allows low-risk promotable missions into canary simulation."
+  ],
+  "rollout_stage_plan": [
+    "Simulate 5% canary in staging",
+    "Validate synthetic health checks and regression evidence",
+    "Promote simulated rollout to 100% if no new risks appear"
+  ],
+  "rollback_readiness": "Ready for rollback simulation: Revert the pricing commit or re-enable the last verified loyalty discount calculation.",
+  "rollback_plan": "Revert the pricing commit or re-enable the last verified loyalty discount calculation.",
+  "changed_files": [
+    "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/sample_repo/payment_service.py"
+  ],
+  "winning_strategy": "Restore the loyalty pricing branch that applies the approved member discount path.",
+  "failure_shape": "discount-formula-drift:pricing-branch-regression",
+  "fallback_used": false,
+  "successful_iteration": 1,
+  "approval_state": "approved",
+  "operator_decision": "approved",
+  "promotion_status": "promote_ready",
+  "release_risk_score": 20,
+  "release_risk_level": "low"
+}

@@ -1,0 +1,51 @@
+{
+  "mission_id": "mission-20260618064531812976",
+  "scenario_name": "payment_idempotency_regression",
+  "retry_cap": 1,
+  "total_iterations": 1,
+  "successful_iteration": 1,
+  "repair_outcome": "first_pass_recovery",
+  "repair_confidence": "high",
+  "failure_shape": "duplicate-charge-protection:replay-guard-missing",
+  "winning_strategy": "Re-enable the idempotency guard before new transactions are created.",
+  "fallback_used": false,
+  "final_approval": false,
+  "last_patch_strategy": "Re-enable the idempotency guard before new transactions are created.",
+  "all_attempted_strategies": [
+    "Re-enable the idempotency guard before new transactions are created."
+  ],
+  "triggered_by": [
+    "Initial telemetry diagnosis."
+  ],
+  "failing_tests": [
+    "sample_repo/test_payment_service.py::test_process_payment_is_idempotent_for_duplicate_requests"
+  ],
+  "blocking_reasons": [],
+  "failure_classification": "financial-integrity",
+  "suspected_fault_category": "duplicate-charge-protection",
+  "candidate_patch_strategy": "Restore the idempotency early-return so duplicate requests reuse the original transaction.",
+  "iterations": [
+    {
+      "iteration_number": 1,
+      "trigger_reason": "Initial telemetry diagnosis.",
+      "diagnostic_summary": "AssertionError: assert Transaction(t..._key='idem-1') == Transaction(t..._key='idem-1')",
+      "failure_shape": "duplicate-charge-protection:replay-guard-missing",
+      "patch_strategy_used": "Re-enable the idempotency guard before new transactions are created.",
+      "candidate_strategies": [
+        "Re-enable the idempotency guard before new transactions are created.",
+        "Reapply the existing-transaction return path for reused idempotency keys."
+      ],
+      "selected_strategy": "Re-enable the idempotency guard before new transactions are created.",
+      "selection_reason": "Telemetry points to a replay-guard miss, so the primary repair is to restore the pre-charge guard branch.",
+      "strategy_rank": 1,
+      "iteration_result": "approved",
+      "risk_gate_feedback": [],
+      "confidence_label": "high",
+      "patch_attempt_status": "patch-applied",
+      "patch_result": "restored_baseline_guard",
+      "failing_tests": [
+        "sample_repo/test_payment_service.py::test_process_payment_is_idempotent_for_duplicate_requests"
+      ]
+    }
+  ]
+}

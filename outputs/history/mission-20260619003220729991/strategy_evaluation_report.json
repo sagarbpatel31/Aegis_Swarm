@@ -1,0 +1,39 @@
+{
+  "mission_id": "mission-20260619003220729991",
+  "scenario_name": "payment_idempotency_regression",
+  "failure_shape": "duplicate-charge-protection:replay-guard-missing",
+  "candidate_strategies": [
+    "Restore the idempotency early-return so duplicate requests reuse the original transaction.",
+    "Reinstate the transaction lookup guard before charge creation to prevent duplicate replay."
+  ],
+  "iterations": [
+    {
+      "iteration_number": 1,
+      "trigger_reason": "Initial telemetry diagnosis.",
+      "diagnostic_summary": "AssertionError: assert Transaction(t..._key='idem-1') == Transaction(t..._key='idem-1')",
+      "failure_shape": "duplicate-charge-protection:replay-guard-missing",
+      "patch_strategy_used": "Re-enable the idempotency guard before new transactions are created.",
+      "candidate_strategies": [
+        "Re-enable the idempotency guard before new transactions are created.",
+        "Reapply the existing-transaction return path for reused idempotency keys."
+      ],
+      "selected_strategy": "Re-enable the idempotency guard before new transactions are created.",
+      "selection_reason": "Telemetry points to a replay-guard miss, so the primary repair is to restore the pre-charge guard branch.",
+      "strategy_rank": 1,
+      "iteration_result": "approved",
+      "risk_gate_feedback": [],
+      "confidence_label": "high",
+      "patch_attempt_status": "patch-applied",
+      "patch_result": "restored_baseline_guard",
+      "failing_tests": [
+        "sample_repo/test_payment_service.py::test_process_payment_is_idempotent_for_duplicate_requests"
+      ]
+    }
+  ],
+  "winning_strategy": "Re-enable the idempotency guard before new transactions are created.",
+  "fallback_used": false,
+  "repair_outcome": "first_pass_recovery",
+  "selection_reasons": [
+    "Telemetry points to a replay-guard miss, so the primary repair is to restore the pre-charge guard branch."
+  ]
+}

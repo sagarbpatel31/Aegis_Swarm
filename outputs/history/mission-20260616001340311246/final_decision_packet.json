@@ -1,0 +1,271 @@
+{
+  "mission_id": "mission-20260616001340311246",
+  "mission_status": "mission-complete",
+  "band_mode": "Local Band Simulation Mode",
+  "room_id": "local-room-20260616001340311493",
+  "branch_name": "aegis/mission-20260616001340299159",
+  "scenario_name": "payment_idempotency_regression",
+  "scenario_description": "Break duplicate payment protection so retries create a second charge.",
+  "affected_component": "payment replay path",
+  "failure_classification": "financial-integrity",
+  "recommended_patch_strategy": "Restore the existing transaction return path for reused idempotency keys.",
+  "risk_category": "financial-integrity",
+  "business_impact": "Customers can be double-charged during retry storms or network reconnects.",
+  "risk_notes": "Double-charge regressions must be blocked unless duplicate request replay is proven safe.",
+  "scenario_recommended_policy_profile": "strict-review",
+  "scenario_policy_notes": "Payment integrity faults should land in operator review even on first-pass repair because customer financial impact is immediate.",
+  "injected_fault": "Bypass the idempotency early-return and allow a duplicate transaction to be created.",
+  "diagnostic_summary": "Pytest isolated an idempotency failure: a duplicate payment request produced a new transaction id instead of returning the original charge.",
+  "patch_summary": "Restore the existing transaction return path for reused idempotency keys.",
+  "rollback_plan": "Revert the sabotage commit or redeploy the last known-good payment replay guard.",
+  "risk_gate_status": "APPROVED",
+  "approval_gate_status": "APPROVED",
+  "approval_mode": "manual-review-required",
+  "policy_profile": "scenario-default",
+  "policy_name": "scenario-default-payment_idempotency_regression-review-escalation",
+  "policy_outcome": "require_manual_review",
+  "resolved_approval_mode": "manual-review-required",
+  "policy_reasons": [
+    "Scenario policy requires manual review even for first-pass recovery."
+  ],
+  "policy_config_version": "1.0",
+  "policy_rule_snapshot": {
+    "profile_rules": {},
+    "scenario_override": {
+      "recommended_policy_profile": "strict-review",
+      "auto_approve_on_first_pass": false,
+      "manual_review_on_retry_recovery": true,
+      "policy_notes": "Payment integrity faults should land in operator review even on first-pass repair because customer financial impact is immediate."
+    }
+  },
+  "policy_state": {
+    "policy_profile": "scenario-default",
+    "policy_name": "scenario-default-payment_idempotency_regression-review-escalation",
+    "policy_outcome": "require_manual_review",
+    "resolved_approval_mode": "manual-review-required",
+    "policy_reasons": [
+      "Scenario policy requires manual review even for first-pass recovery."
+    ],
+    "policy_config_version": "1.0",
+    "policy_rule_snapshot": {
+      "profile_rules": {},
+      "scenario_override": {
+        "recommended_policy_profile": "strict-review",
+        "auto_approve_on_first_pass": false,
+        "manual_review_on_retry_recovery": true,
+        "policy_notes": "Payment integrity faults should land in operator review even on first-pass repair because customer financial impact is immediate."
+      }
+    }
+  },
+  "approval_state": "approved",
+  "ready_for_operator_review": false,
+  "review_requested_at": "2026-06-16 00:13:40 UTC",
+  "review_completed_at": "2026-06-16 00:13:40 UTC",
+  "operator_decision": "approve",
+  "operator_notes": "Scenario-default payment mission approved after operator review.",
+  "approved_by": "queue-operator",
+  "approved_at": "2026-06-16 00:13:40 UTC",
+  "approval_lifecycle": {
+    "approval_state": "approved",
+    "ready_for_operator_review": false,
+    "review_requested_at": "2026-06-16 00:13:40 UTC",
+    "review_completed_at": "2026-06-16 00:13:40 UTC",
+    "operator_decision": "approve",
+    "operator_notes": "Scenario-default payment mission approved after operator review.",
+    "approved_by": "queue-operator",
+    "approved_at": "2026-06-16 00:13:40 UTC"
+  },
+  "blocking_reasons": [],
+  "retry_count": 0,
+  "retry_history": [
+    {
+      "iteration_number": 1,
+      "trigger_reason": "Initial telemetry diagnosis.",
+      "diagnostic_summary": "AssertionError: assert Transaction(t..._key='idem-1') == Transaction(t..._key='idem-1')",
+      "patch_strategy_used": "Restore the idempotency early-return so duplicate requests reuse the original transaction.",
+      "iteration_result": "approved",
+      "risk_gate_feedback": [],
+      "confidence_label": "high",
+      "patch_attempt_status": "patch-applied",
+      "failing_tests": [
+        "sample_repo/test_payment_service.py::test_process_payment_is_idempotent_for_duplicate_requests"
+      ]
+    }
+  ],
+  "repair_iterations": [
+    {
+      "iteration_number": 1,
+      "trigger_reason": "Initial telemetry diagnosis.",
+      "diagnostic_summary": "AssertionError: assert Transaction(t..._key='idem-1') == Transaction(t..._key='idem-1')",
+      "patch_strategy_used": "Restore the idempotency early-return so duplicate requests reuse the original transaction.",
+      "iteration_result": "approved",
+      "risk_gate_feedback": [],
+      "confidence_label": "high",
+      "patch_attempt_status": "patch-applied",
+      "failing_tests": [
+        "sample_repo/test_payment_service.py::test_process_payment_is_idempotent_for_duplicate_requests"
+      ]
+    }
+  ],
+  "successful_iteration": 1,
+  "repair_outcome": "first_pass_recovery",
+  "repair_confidence": "high",
+  "risk_decisions": [
+    {
+      "status": "APPROVED",
+      "blocking_reasons": []
+    }
+  ],
+  "final_approval": true,
+  "tests_before": {
+    "exit_code": 1,
+    "summary": "1 failed, 6 passed in 0.01s",
+    "counts": {
+      "passed": 6,
+      "failed": 1,
+      "total": 7
+    },
+    "failing_tests": [
+      "sample_repo/test_payment_service.py::test_process_payment_is_idempotent_for_duplicate_requests"
+    ]
+  },
+  "tests_after": {
+    "exit_code": 2,
+    "summary": "Pending operator review.",
+    "counts": {
+      "passed": null,
+      "failed": null,
+      "total": null
+    },
+    "failing_tests": []
+  },
+  "approval_status": "APPROVED",
+  "changed_files": [
+    "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/sample_repo/payment_service.py"
+  ],
+  "timeline_events": [
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "phase": "sabotage",
+      "agent": "SaboteurAgent",
+      "detail": "Injecting payment_idempotency_regression."
+    },
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "phase": "telemetry",
+      "agent": "TelemetryMonitorAgent",
+      "detail": "Running diagnostics for payment_idempotency_regression."
+    },
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "phase": "patch",
+      "agent": "PatchEngineerAgent",
+      "detail": "Applying patch attempt via patch."
+    },
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "phase": "risk_gate",
+      "agent": "RiskGateAgent",
+      "detail": "Reviewing patch safety and rollback readiness."
+    },
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "phase": "approval gate",
+      "agent": "ApprovalGateAgent",
+      "detail": "Collecting deterministic operator approval."
+    },
+    {
+      "timestamp": "2026-06-16 00:13:40 UTC",
+      "phase": "audit",
+      "agent": "RegressionAuditorAgent",
+      "detail": "Running final regression audit."
+    }
+  ],
+  "mission_metrics": {
+    "started_at": "2026-06-16 00:13:40 UTC",
+    "ended_at": "2026-06-16 00:13:40 UTC",
+    "time_to_detect_seconds": 0.188,
+    "time_to_patch_seconds": 0.067,
+    "time_in_risk_review_seconds": 0.109,
+    "total_mission_duration_seconds": 0.365
+  },
+  "risk_gate_report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260616001340311246/risk_gate_report.json",
+  "repair_report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260616001340311246/repair_report.json",
+  "band_transport_status": "local-simulation",
+  "room_closure_status": "closed",
+  "band_transport": {
+    "mode_label": "Local Band Simulation Mode",
+    "status": "local-simulation",
+    "dry_run": true,
+    "base_url": "https://band.example.local/api/v1",
+    "workspace_id": "",
+    "request_count": 0,
+    "response_count": 0,
+    "last_error": "",
+    "room_closure_status": "closed"
+  },
+  "artifact_paths": {
+    "diagnostic_report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260616001340311246/diagnostic_report.json",
+    "risk_gate_report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260616001340311246/risk_gate_report.json",
+    "repair_report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260616001340311246/repair_report.json",
+    "regression_report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260616001340311246/regression_report.json",
+    "final_decision_packet_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260616001340311246/final_decision_packet.json",
+    "audit_report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260616001340311246/audit_report.md"
+  },
+  "total_mission_duration": 0.365,
+  "repair_report": {
+    "mission_id": "mission-20260616001340311246",
+    "scenario_name": "payment_idempotency_regression",
+    "retry_cap": 1,
+    "total_iterations": 1,
+    "successful_iteration": 1,
+    "repair_outcome": "first_pass_recovery",
+    "repair_confidence": "high",
+    "final_approval": false,
+    "all_attempted_strategies": [
+      "Restore the idempotency early-return so duplicate requests reuse the original transaction."
+    ],
+    "triggered_by": [
+      "Initial telemetry diagnosis."
+    ],
+    "failing_tests": [
+      "sample_repo/test_payment_service.py::test_process_payment_is_idempotent_for_duplicate_requests"
+    ],
+    "blocking_reasons": [],
+    "failure_classification": "financial-integrity",
+    "suspected_fault_category": "duplicate-charge-protection",
+    "candidate_patch_strategy": "Restore the idempotency early-return so duplicate requests reuse the original transaction.",
+    "iterations": [
+      {
+        "iteration_number": 1,
+        "trigger_reason": "Initial telemetry diagnosis.",
+        "diagnostic_summary": "AssertionError: assert Transaction(t..._key='idem-1') == Transaction(t..._key='idem-1')",
+        "patch_strategy_used": "Restore the idempotency early-return so duplicate requests reuse the original transaction.",
+        "iteration_result": "approved",
+        "risk_gate_feedback": [],
+        "confidence_label": "high",
+        "patch_attempt_status": "patch-applied",
+        "failing_tests": [
+          "sample_repo/test_payment_service.py::test_process_payment_is_idempotent_for_duplicate_requests"
+        ]
+      }
+    ]
+  },
+  "sabotage_commit": {
+    "hash": "bd91d3396b39aad798f20ff45a81e456f8a00dc5",
+    "message": "sabotage: inject controlled idempotency regression",
+    "changed_files": [
+      "payment_service.py"
+    ],
+    "diff": "commit bd91d3396b39aad798f20ff45a81e456f8a00dc5\nAuthor: Aegis Swarm <aegis-swarm@local>\nDate:   Mon Jun 15 17:13:40 2026 -0700\n\n    sabotage: inject controlled idempotency regression\n\ndiff --git a/payment_service.py b/payment_service.py\nindex b1b0e76..b9690ea 100644\n--- a/payment_service.py\n+++ b/payment_service.py\n@@ -19,7 +19,8 @@ class PaymentService:\n \n     def process_payment(self, order_id: str, amount: float, idempotency_key: str) -> Transaction:\n         if idempotency_key in self._transactions_by_key:\n-            return self._transactions_by_key[idempotency_key]\n+            # BUG: duplicate calls incorrectly create a fresh charge.\n+            pass\n \n         self._sequence += 1\n         transaction = Transaction(\n"
+  },
+  "patch_commit": {
+    "hash": "1efaa5b60967541ed72854df5f0b33db36c8123b",
+    "message": "fix: restore idempotency protection",
+    "changed_files": [
+      "payment_service.py"
+    ],
+    "diff": "commit 1efaa5b60967541ed72854df5f0b33db36c8123b\nAuthor: Aegis Swarm <aegis-swarm@local>\nDate:   Mon Jun 15 17:13:40 2026 -0700\n\n    fix: restore idempotency protection\n\ndiff --git a/payment_service.py b/payment_service.py\nindex b9690ea..b1b0e76 100644\n--- a/payment_service.py\n+++ b/payment_service.py\n@@ -19,8 +19,7 @@ class PaymentService:\n \n     def process_payment(self, order_id: str, amount: float, idempotency_key: str) -> Transaction:\n         if idempotency_key in self._transactions_by_key:\n-            # BUG: duplicate calls incorrectly create a fresh charge.\n-            pass\n+            return self._transactions_by_key[idempotency_key]\n \n         self._sequence += 1\n         transaction = Transaction(\n"
+  },
+  "audit_hash": "960316fab509e5b049155f554e0eac4fce9bbb3ff2c2632cd5520b3c08bd40bc"
+}

@@ -1,0 +1,39 @@
+{
+  "mission_id": "mission-20260617003637532919",
+  "scenario_name": "discount_logic_regression",
+  "failure_shape": "discount-formula-drift:pricing-branch-regression",
+  "candidate_strategies": [
+    "Restore the approved loyalty discount multiplier for eligible orders.",
+    "Reapply the loyalty discount branch without changing unrelated pricing rules."
+  ],
+  "iterations": [
+    {
+      "iteration_number": 1,
+      "trigger_reason": "Initial telemetry diagnosis.",
+      "diagnostic_summary": "assert 196.0 == 180.0",
+      "failure_shape": "discount-formula-drift:pricing-branch-regression",
+      "patch_strategy_used": "Restore the loyalty pricing branch that applies the approved member discount path.",
+      "candidate_strategies": [
+        "Restore the loyalty pricing branch that applies the approved member discount path.",
+        "Reapply the approved loyalty multiplier while keeping the standard pricing branch unchanged."
+      ],
+      "selected_strategy": "Restore the loyalty pricing branch that applies the approved member discount path.",
+      "selection_reason": "Telemetry suggests the pricing branch drifted, so the primary repair is to restore the approved loyalty branch behavior.",
+      "strategy_rank": 1,
+      "iteration_result": "approved",
+      "risk_gate_feedback": [],
+      "confidence_label": "high",
+      "patch_attempt_status": "patch-applied",
+      "patch_result": "restored_baseline_guard",
+      "failing_tests": [
+        "sample_repo/test_payment_service.py::test_calculate_discounted_total_applies_loyalty_discount"
+      ]
+    }
+  ],
+  "winning_strategy": "Restore the loyalty pricing branch that applies the approved member discount path.",
+  "fallback_used": false,
+  "repair_outcome": "first_pass_recovery",
+  "selection_reasons": [
+    "Telemetry suggests the pricing branch drifted, so the primary repair is to restore the approved loyalty branch behavior."
+  ]
+}

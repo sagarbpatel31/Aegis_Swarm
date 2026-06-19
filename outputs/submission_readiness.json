@@ -1,0 +1,17 @@
+{
+  "band_mode_locked": "Local Band Simulation Mode",
+  "tests_green": true,
+  "screenshots_present": true,
+  "hero_mission_seeded": true,
+  "fallback_replay_available": true,
+  "artifact_validation_passed": true,
+  "docs_aligned": true,
+  "latest_mission_id": "mission-20260619003220729991",
+  "hero_mission_id": "mission-20260619003220729991",
+  "comparison_mission_id": "mission-20260619003218780966",
+  "missing_screenshot_slots": [],
+  "notes": [
+    "Hosted launcher keeps the default submission posture on Local Band Simulation Mode.",
+    "Real Band dry-run verification is skipped when credentials are absent."
+  ]
+}

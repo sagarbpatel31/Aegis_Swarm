@@ -1,0 +1,35 @@
+{
+  "command": [
+    "/usr/local/bin/python3",
+    "-m",
+    "pytest",
+    "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/sample_repo/test_payment_service.py",
+    "-q"
+  ],
+  "exit_code": 0,
+  "failed": false,
+  "stdout": ".......                                                                  [100%]\n7 passed in 0.03s\n",
+  "stderr": "",
+  "stack_trace": "",
+  "stack_trace_excerpt": [],
+  "failing_tests": [],
+  "test_counts": {
+    "passed": 7,
+    "failed": null,
+    "total": 7
+  },
+  "scenario_name": "discount_logic_regression",
+  "failure_classification": "pricing-integrity",
+  "affected_component": "discount calculator",
+  "recommended_patch_strategy": "Restore the correct loyalty discount multiplier used for eligible orders.",
+  "suspected_fault_category": "discount-formula-drift",
+  "candidate_patch_strategy": "Restore the approved loyalty discount multiplier for eligible orders.",
+  "candidate_strategies": [
+    "Restore the approved loyalty discount multiplier for eligible orders.",
+    "Reapply the loyalty discount branch without changing unrelated pricing rules."
+  ],
+  "confidence_label": "high",
+  "failing_assertion_summary": "Loyalty discount calculation returned a higher payable total than the approved pricing rule.",
+  "failure_shape": "discount-formula-drift:loyalty-discount-mismatch",
+  "report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260619003218780966/risk_gate_report.json"
+}

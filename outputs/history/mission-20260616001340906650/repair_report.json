@@ -1,0 +1,38 @@
+{
+  "mission_id": "mission-20260616001340906650",
+  "scenario_name": "discount_logic_regression",
+  "retry_cap": 1,
+  "total_iterations": 1,
+  "successful_iteration": 1,
+  "repair_outcome": "first_pass_recovery",
+  "repair_confidence": "high",
+  "final_approval": true,
+  "all_attempted_strategies": [
+    "Restore the approved loyalty discount multiplier for eligible orders."
+  ],
+  "triggered_by": [
+    "Initial telemetry diagnosis."
+  ],
+  "failing_tests": [
+    "sample_repo/test_payment_service.py::test_calculate_discounted_total_applies_loyalty_discount"
+  ],
+  "blocking_reasons": [],
+  "failure_classification": "pricing-integrity",
+  "suspected_fault_category": "discount-formula-drift",
+  "candidate_patch_strategy": "Restore the approved loyalty discount multiplier for eligible orders.",
+  "iterations": [
+    {
+      "iteration_number": 1,
+      "trigger_reason": "Initial telemetry diagnosis.",
+      "diagnostic_summary": "assert 196.0 == 180.0",
+      "patch_strategy_used": "Restore the approved loyalty discount multiplier for eligible orders.",
+      "iteration_result": "approved",
+      "risk_gate_feedback": [],
+      "confidence_label": "high",
+      "patch_attempt_status": "patch-applied",
+      "failing_tests": [
+        "sample_repo/test_payment_service.py::test_calculate_discounted_total_applies_loyalty_discount"
+      ]
+    }
+  ]
+}

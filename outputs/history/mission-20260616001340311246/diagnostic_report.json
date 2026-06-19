@@ -1,0 +1,45 @@
+{
+  "command": [
+    "/usr/local/bin/python3",
+    "-m",
+    "pytest",
+    "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/sample_repo/test_payment_service.py",
+    "-q"
+  ],
+  "exit_code": 1,
+  "failed": true,
+  "stdout": ".F.....                                                                  [100%]\n=================================== FAILURES ===================================\n__________ test_process_payment_is_idempotent_for_duplicate_requests ___________\n\n    def test_process_payment_is_idempotent_for_duplicate_requests() -> None:\n        service = PaymentService()\n    \n        first = service.process_payment(\"order-123\", 149.99, \"idem-1\")\n        second = service.process_payment(\"order-123\", 149.99, \"idem-1\")\n    \n>       assert second == first\nE       AssertionError: assert Transaction(t..._key='idem-1') == Transaction(t..._key='idem-1')\nE         \nE         Omitting 3 identical items, use -vv to show\nE         Differing attributes:\nE         ['transaction_id']\nE         \nE         Drill down into differing attribute transaction_id:\nE           transaction_id: 'txn-2' != 'txn-1'...\nE         \nE         ...Full output truncated (4 lines hidden), use '-vv' to show\n\nsample_repo/test_payment_service.py:20: AssertionError\n=========================== short test summary info ============================\nFAILED sample_repo/test_payment_service.py::test_process_payment_is_idempotent_for_duplicate_requests\n1 failed, 6 passed in 0.01s\n",
+  "stderr": "",
+  "stack_trace": ".F.....                                                                  [100%]\n=================================== FAILURES ===================================\n__________ test_process_payment_is_idempotent_for_duplicate_requests ___________\n\n    def test_process_payment_is_idempotent_for_duplicate_requests() -> None:\n        service = PaymentService()\n    \n        first = service.process_payment(\"order-123\", 149.99, \"idem-1\")\n        second = service.process_payment(\"order-123\", 149.99, \"idem-1\")\n    \n>       assert second == first\nE       AssertionError: assert Transaction(t..._key='idem-1') == Transaction(t..._key='idem-1')\nE         \nE         Omitting 3 identical items, use -vv to show\nE         Differing attributes:\nE         ['transaction_id']\nE         \nE         Drill down into differing attribute transaction_id:\nE           transaction_id: 'txn-2' != 'txn-1'...\nE         \nE         ...Full output truncated (4 lines hidden), use '-vv' to show\n\nsample_repo/test_payment_service.py:20: AssertionError\n=========================== short test summary info ============================\nFAILED sample_repo/test_payment_service.py::test_process_payment_is_idempotent_for_duplicate_requests\n1 failed, 6 passed in 0.01s",
+  "stack_trace_excerpt": [
+    ".F.....                                                                  [100%]",
+    "=================================== FAILURES ===================================",
+    "__________ test_process_payment_is_idempotent_for_duplicate_requests ___________",
+    "",
+    "    def test_process_payment_is_idempotent_for_duplicate_requests() -> None:",
+    "        service = PaymentService()",
+    "    ",
+    "        first = service.process_payment(\"order-123\", 149.99, \"idem-1\")",
+    "        second = service.process_payment(\"order-123\", 149.99, \"idem-1\")",
+    "    ",
+    ">       assert second == first",
+    "E       AssertionError: assert Transaction(t..._key='idem-1') == Transaction(t..._key='idem-1')"
+  ],
+  "failing_tests": [
+    "sample_repo/test_payment_service.py::test_process_payment_is_idempotent_for_duplicate_requests"
+  ],
+  "test_counts": {
+    "passed": 6,
+    "failed": 1,
+    "total": 7
+  },
+  "scenario_name": "payment_idempotency_regression",
+  "failure_classification": "financial-integrity",
+  "affected_component": "payment replay path",
+  "recommended_patch_strategy": "Restore the existing transaction return path for reused idempotency keys.",
+  "suspected_fault_category": "duplicate-charge-protection",
+  "candidate_patch_strategy": "Restore the idempotency early-return so duplicate requests reuse the original transaction.",
+  "confidence_label": "high",
+  "failing_assertion_summary": "AssertionError: assert Transaction(t..._key='idem-1') == Transaction(t..._key='idem-1')",
+  "report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260616001340311246/diagnostic_report.json"
+}

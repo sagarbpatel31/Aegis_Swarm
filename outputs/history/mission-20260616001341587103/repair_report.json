@@ -1,0 +1,59 @@
+{
+  "mission_id": "mission-20260616001341587103",
+  "scenario_name": "inventory_negative_stock_regression",
+  "retry_cap": 1,
+  "total_iterations": 2,
+  "successful_iteration": null,
+  "repair_outcome": "failed_after_max_iterations",
+  "repair_confidence": "high",
+  "final_approval": false,
+  "all_attempted_strategies": [
+    "Restore the insufficient-stock validation before inventory is decremented.",
+    "Restore the insufficient-stock validation before inventory is decremented."
+  ],
+  "triggered_by": [
+    "Initial telemetry diagnosis.",
+    "Risk gate blocked promotion."
+  ],
+  "failing_tests": [
+    "sample_repo/test_payment_service.py::test_reserve_inventory_blocks_negative_stock"
+  ],
+  "blocking_reasons": [
+    "Synthetic persistent block."
+  ],
+  "failure_classification": "operational-resilience",
+  "suspected_fault_category": "inventory-guard-removal",
+  "candidate_patch_strategy": "Restore the insufficient-stock validation before inventory is decremented.",
+  "iterations": [
+    {
+      "iteration_number": 1,
+      "trigger_reason": "Initial telemetry diagnosis.",
+      "diagnostic_summary": "Inventory reservation allowed oversell instead of raising insufficient stock.",
+      "patch_strategy_used": "Restore the insufficient-stock validation before inventory is decremented.",
+      "iteration_result": "retry_requested",
+      "risk_gate_feedback": [
+        "Synthetic persistent block."
+      ],
+      "confidence_label": "high",
+      "patch_attempt_status": "retry-requested",
+      "failing_tests": [
+        "sample_repo/test_payment_service.py::test_reserve_inventory_blocks_negative_stock"
+      ]
+    },
+    {
+      "iteration_number": 2,
+      "trigger_reason": "Risk gate blocked promotion.",
+      "diagnostic_summary": "Inventory reservation allowed oversell instead of raising insufficient stock.",
+      "patch_strategy_used": "Restore the insufficient-stock validation before inventory is decremented.",
+      "iteration_result": "failed_after_max_iterations",
+      "risk_gate_feedback": [
+        "Synthetic persistent block."
+      ],
+      "confidence_label": "high",
+      "patch_attempt_status": "patch-no-op",
+      "failing_tests": [
+        "sample_repo/test_payment_service.py::test_reserve_inventory_blocks_negative_stock"
+      ]
+    }
+  ]
+}

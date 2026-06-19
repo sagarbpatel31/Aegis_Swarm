@@ -1,0 +1,37 @@
+{
+  "command": [],
+  "exit_code": 2,
+  "failed": false,
+  "stdout": "Pending operator review.",
+  "stderr": "",
+  "stack_trace": "",
+  "stack_trace_excerpt": [],
+  "failing_tests": [],
+  "test_counts": {
+    "passed": null,
+    "failed": null,
+    "total": null
+  },
+  "scenario_name": "payment_idempotency_regression",
+  "approval_mode": "auto-approve-safe",
+  "policy_profile": "balanced-demo",
+  "policy_name": "balanced-demo-review-escalation",
+  "policy_outcome": "require_manual_review",
+  "resolved_approval_mode": "manual-review-required",
+  "policy_reasons": [
+    "Patch only stabilized after retry, so manual review is required."
+  ],
+  "operator_decision": "pending",
+  "operator_notes": "Mission is ready for operator review.",
+  "approved_by": "demo-operator",
+  "approved_at": "",
+  "ready_for_operator_review": true,
+  "approval_state": "pending_review",
+  "review_requested_at": "2026-06-16 00:13:43 UTC",
+  "review_completed_at": "",
+  "changed_files": [
+    "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/sample_repo/payment_service.py"
+  ],
+  "risk_gate_status": "APPROVED",
+  "report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260616001343289542/regression_report.json"
+}

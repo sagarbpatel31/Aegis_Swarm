@@ -1,0 +1,43 @@
+{
+  "policy_config_version": "1.0",
+  "profiles": {
+    "disabled": {
+      "first_pass_auto_approve": false,
+      "require_manual_review_on_retry_recovery": false,
+      "block_on_failed_after_max_iterations": false,
+      "financial_integrity_requires_manual_review": false
+    },
+    "balanced-demo": {
+      "first_pass_auto_approve": true,
+      "require_manual_review_on_retry_recovery": true,
+      "block_on_failed_after_max_iterations": true,
+      "financial_integrity_requires_manual_review": false
+    },
+    "strict-review": {
+      "first_pass_auto_approve": true,
+      "require_manual_review_on_retry_recovery": true,
+      "block_on_failed_after_max_iterations": true,
+      "financial_integrity_requires_manual_review": true
+    }
+  },
+  "scenario_overrides": {
+    "payment_idempotency_regression": {
+      "recommended_policy_profile": "strict-review",
+      "auto_approve_on_first_pass": false,
+      "manual_review_on_retry_recovery": true,
+      "policy_notes": "Payment integrity faults should land in operator review even on first-pass repair because customer financial impact is immediate."
+    },
+    "discount_logic_regression": {
+      "recommended_policy_profile": "balanced-demo",
+      "auto_approve_on_first_pass": true,
+      "manual_review_on_retry_recovery": true,
+      "policy_notes": "Pricing regressions can auto-approve on first-pass recovery, but retry recoveries should be reviewed before promotion."
+    },
+    "inventory_negative_stock_regression": {
+      "recommended_policy_profile": "balanced-demo",
+      "auto_approve_on_first_pass": true,
+      "manual_review_on_retry_recovery": true,
+      "policy_notes": "Operational inventory faults can auto-approve on clean first-pass repair, with retries escalated for review."
+    }
+  }
+}

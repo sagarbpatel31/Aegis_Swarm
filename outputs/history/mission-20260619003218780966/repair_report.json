@@ -1,0 +1,51 @@
+{
+  "mission_id": "mission-20260619003218780966",
+  "scenario_name": "discount_logic_regression",
+  "retry_cap": 1,
+  "total_iterations": 1,
+  "successful_iteration": 1,
+  "repair_outcome": "first_pass_recovery",
+  "repair_confidence": "high",
+  "failure_shape": "discount-formula-drift:pricing-branch-regression",
+  "winning_strategy": "Restore the loyalty pricing branch that applies the approved member discount path.",
+  "fallback_used": false,
+  "final_approval": true,
+  "last_patch_strategy": "Restore the loyalty pricing branch that applies the approved member discount path.",
+  "all_attempted_strategies": [
+    "Restore the loyalty pricing branch that applies the approved member discount path."
+  ],
+  "triggered_by": [
+    "Initial telemetry diagnosis."
+  ],
+  "failing_tests": [
+    "sample_repo/test_payment_service.py::test_calculate_discounted_total_applies_loyalty_discount"
+  ],
+  "blocking_reasons": [],
+  "failure_classification": "pricing-integrity",
+  "suspected_fault_category": "discount-formula-drift",
+  "candidate_patch_strategy": "Restore the approved loyalty discount multiplier for eligible orders.",
+  "iterations": [
+    {
+      "iteration_number": 1,
+      "trigger_reason": "Initial telemetry diagnosis.",
+      "diagnostic_summary": "assert 196.0 == 180.0",
+      "failure_shape": "discount-formula-drift:pricing-branch-regression",
+      "patch_strategy_used": "Restore the loyalty pricing branch that applies the approved member discount path.",
+      "candidate_strategies": [
+        "Restore the loyalty pricing branch that applies the approved member discount path.",
+        "Reapply the approved loyalty multiplier while keeping the standard pricing branch unchanged."
+      ],
+      "selected_strategy": "Restore the loyalty pricing branch that applies the approved member discount path.",
+      "selection_reason": "Telemetry suggests the pricing branch drifted, so the primary repair is to restore the approved loyalty branch behavior.",
+      "strategy_rank": 1,
+      "iteration_result": "approved",
+      "risk_gate_feedback": [],
+      "confidence_label": "high",
+      "patch_attempt_status": "patch-applied",
+      "patch_result": "restored_baseline_guard",
+      "failing_tests": [
+        "sample_repo/test_payment_service.py::test_calculate_discounted_total_applies_loyalty_discount"
+      ]
+    }
+  ]
+}

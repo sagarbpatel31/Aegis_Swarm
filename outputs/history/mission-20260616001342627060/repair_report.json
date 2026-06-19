@@ -1,0 +1,38 @@
+{
+  "mission_id": "mission-20260616001342627060",
+  "scenario_name": "payment_idempotency_regression",
+  "retry_cap": 1,
+  "total_iterations": 1,
+  "successful_iteration": 1,
+  "repair_outcome": "first_pass_recovery",
+  "repair_confidence": "high",
+  "final_approval": true,
+  "all_attempted_strategies": [
+    "Restore the idempotency early-return so duplicate requests reuse the original transaction."
+  ],
+  "triggered_by": [
+    "Initial telemetry diagnosis."
+  ],
+  "failing_tests": [
+    "sample_repo/test_payment_service.py::test_process_payment_is_idempotent_for_duplicate_requests"
+  ],
+  "blocking_reasons": [],
+  "failure_classification": "financial-integrity",
+  "suspected_fault_category": "duplicate-charge-protection",
+  "candidate_patch_strategy": "Restore the idempotency early-return so duplicate requests reuse the original transaction.",
+  "iterations": [
+    {
+      "iteration_number": 1,
+      "trigger_reason": "Initial telemetry diagnosis.",
+      "diagnostic_summary": "AssertionError: assert Transaction(t..._key='idem-1') == Transaction(t..._key='idem-1')",
+      "patch_strategy_used": "Restore the idempotency early-return so duplicate requests reuse the original transaction.",
+      "iteration_result": "approved",
+      "risk_gate_feedback": [],
+      "confidence_label": "high",
+      "patch_attempt_status": "patch-applied",
+      "failing_tests": [
+        "sample_repo/test_payment_service.py::test_process_payment_is_idempotent_for_duplicate_requests"
+      ]
+    }
+  ]
+}

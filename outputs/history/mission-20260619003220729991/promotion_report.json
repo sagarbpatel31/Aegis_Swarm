@@ -1,0 +1,22 @@
+{
+  "mission_id": "mission-20260619003220729991",
+  "scenario_name": "payment_idempotency_regression",
+  "promotion_status": "promote_ready",
+  "promotion_recommendation": "Operator review is complete and the mission is ready for release promotion.",
+  "promotion_reasons": [
+    "Operator approval completed the held promotion path."
+  ],
+  "release_risk_score": 45,
+  "release_risk_level": "medium",
+  "rollback_plan": "Revert the sabotage commit or redeploy the last known-good payment replay guard.",
+  "changed_files": [
+    "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/sample_repo/payment_service.py"
+  ],
+  "winning_strategy": "Re-enable the idempotency guard before new transactions are created.",
+  "failure_shape": "duplicate-charge-protection:replay-guard-missing",
+  "fallback_used": false,
+  "successful_iteration": 1,
+  "approval_state": "approved",
+  "operator_decision": "approve",
+  "band_transport_status": ""
+}

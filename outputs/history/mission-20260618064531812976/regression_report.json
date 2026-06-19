@@ -1,0 +1,37 @@
+{
+  "command": [],
+  "exit_code": 1,
+  "failed": true,
+  "stdout": "",
+  "stderr": "Operator rejected deterministic demo patch.",
+  "stack_trace": "",
+  "stack_trace_excerpt": [],
+  "failing_tests": [],
+  "test_counts": {
+    "passed": null,
+    "failed": null,
+    "total": null
+  },
+  "scenario_name": "payment_idempotency_regression",
+  "approval_mode": "auto-approve-safe",
+  "policy_profile": "scenario-default",
+  "policy_name": "scenario-default-payment_idempotency_regression-review-escalation",
+  "policy_outcome": "require_manual_review",
+  "resolved_approval_mode": "manual-review-required",
+  "policy_reasons": [
+    "Scenario policy requires manual review even for first-pass recovery."
+  ],
+  "operator_decision": "approved",
+  "operator_notes": "Operator rejected deterministic demo patch.",
+  "approved_by": "system:auto-approve",
+  "approved_at": "2026-06-18 06:45:33 UTC",
+  "ready_for_operator_review": false,
+  "approval_state": "approved",
+  "review_requested_at": "2026-06-18 06:45:33 UTC",
+  "review_completed_at": "2026-06-18 06:45:33 UTC",
+  "changed_files": [
+    "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/sample_repo/payment_service.py"
+  ],
+  "risk_gate_status": "APPROVED",
+  "report_path": "/Users/sagarpatel/Desktop/Bandofagents/aegis-swarm/outputs/history/mission-20260618064531812976/regression_report.json"
+}
